@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <title>사용 통계</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+<div class="app">
+  <!-- 좌측 사이드바 -->
+  <aside class="sidebar">
+    <div>
+      <div class="sidebar-header">
+        <div class="avatar"></div>
+        <div>
+          <div style="font-size:13px;font-weight:600;">이호수 이름</div>
+          <div class="sidebar-email">abcde01@gmail.com</div>
+        </div>
+      </div>
+
+      <div class="sidebar-nav">
+        <div class="nav-section-title">내 작업</div>
+        <div class="nav-item active">공연 관리</div>
+        <div class="nav-item">진행중인 공연</div>
+
+        <div class="nav-section-title">내 정보</div>
+        <div class="nav-item">마이 페이지</div>
+      </div>
+    </div>
+
+    <div class="sidebar-footer">
+      <div style="font-weight:600;font-size:12px;margin-bottom:2px;">이번달 사용량</div>
+      <div style="display:flex;justify-content:space-between;margin-top:4px;">
+        <span>AI 자막 송출</span>
+        <span>N분</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;">
+        <span>자막 연결 사용</span>
+        <span>N회</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- 메인 영역 -->
+  <main class="main">
+    <header class="top-bar">
+      <div class="top-bar-title">사용량 통계</div>
+      <div style="width:32px;height:32px;border-radius:16px;background:#eee;"></div>
+    </header>
+
+    <section class="content">
+      <!-- 필터 -->
+      <div class="filter-row">
+        <div class="pill active">공연: 전체</div>
+        <div class="pill">지역: 전체</div>
+        <div class="pill">날짜: 이번 달</div>
+        <div class="date-range">YY.MM.DD - YY.MM.DD</div>
+      </div>
+
+      <!-- 요약 카드 -->
+      <div class="summary-row">
+        <div class="summary-card">
+          <div class="summary-label">AI 자막 송출</div>
+          <div class="summary-value">N분</div>
+        </div>
+        <div class="summary-card">
+          <div class="summary-label">자막 연결 사용</div>
+          <div class="summary-value">N회</div>
+        </div>
+        <div class="summary-card">
+          <div class="summary-label">공개된 기본 자막 언어</div>
+          <div style="font-size:12px;margin-bottom:4px;">한국어: N회 &nbsp; 영어: N회 &nbsp; 일본어: N회 …</div>
+        </div>
+      </div>
+
+      <!-- 뷰 헤더 + 토글 버튼 -->
+      <div class="view-header">
+        <div>세부 통계</div>
+        <div class="view-header-right">
+          <!-- 테이블 아이콘 -->
+          <button
+            class="icon-toggle-btn active"
+            id="tableViewBtn"
+            type="button"
+            aria-label="테이블 뷰로 보기"
+          >
+            <span>▦</span>
+          </button>
+          <!-- 그래프 아이콘 -->
+          <button
+            class="icon-toggle-btn"
+            id="graphViewBtn"
+            type="button"
+            aria-label="그래프 뷰로 보기"
+          >
+            <span>📊</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 뷰 컨테이너 -->
+      <div class="card">
+        <!-- 테이블 뷰 -->
+        <div id="tableView" class="view active">
+          <table>
+            <thead>
+            <tr>
+              <th>공연 이름</th>
+              <th>장소</th>
+              <th>시작 시간</th>
+              <th>종료 시간</th>
+              <th>AI 자막 송출</th>
+              <th>자막 연결 사용</th>
+              <th>관객들의 자막 언어</th>
+            </tr>
+            </thead>
+            <tbody>
+            <!-- 샘플 로우 -->
+            <tr>
+              <td>[공연 이름]</td>
+              <td>서울</td>
+              <td>YY.MM.DD. HH:mm</td>
+              <td>YY.MM.DD. HH:mm</td>
+              <td>N분</td>
+              <td>N회</td>
+              <td>한국어 N회 / 영어 N회 / 일본어 N회</td>
+            </tr>
+            <tr>
+              <td>[공연 이름]</td>
+              <td>부산</td>
+              <td>YY.MM.DD. HH:mm</td>
+              <td>YY.MM.DD. HH:mm</td>
+              <td>N분</td>
+              <td>N회</td>
+              <td>한국어 N회 / 영어 N회 / 일본어 N회</td>
+            </tr>
+            <tr>
+              <td>[공연 이름]</td>
+              <td>대구</td>
+              <td>YY.MM.DD. HH:mm</td>
+              <td>YY.MM.DD. HH:mm</td>
+              <td>N분</td>
+              <td>N회</td>
+              <td>한국어 N회 / 영어 N회 / 일본어 N회</td>
+            </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- 그래프 뷰 -->
+        <div id="graphView" class="view">
+          <div class="chart-wrapper">
+            <div class="chart-area">
+              <!-- 8개 샘플 바 그룹 -->
+              <div class="bar-group">
+                <div class="bars">
+                  <div class="bar-main" style="height:110px;"></div>
+                  <div class="bar-sub" style="height:40px;"></div>
+                </div>
+                <div class="bar-label">[공연 이름]</div>
+              </div>
+              <div class="bar-group">
+                <div class="bars">
+                  <div class="bar-main" style="height:90px;"></div>
+                  <div class="bar-sub" style="height:30px;"></div>
+                </div>
+                <div class="bar-label">[공연 이름]</div>
+              </div>
+              <div class="bar-group">
+                <div class="bars">
+                  <div class="bar-main" style="height:120px;"></div>
+                  <div class="bar-sub" style="height:45px;"></div>
+                </div>
+                <div class="bar-label">[공연 이름]</div>
+              </div>
+              <div class="bar-group">
+                <div class="bars">
+                  <div class="bar-main" style="height:80px;"></div>
+                  <div class="bar-sub" style="height:25px;"></div>
+                </div>
+                <div class="bar-label">[공연 이름]</div>
+              </div>
+              <div class="bar-group">
+                <div class="bars">
+                  <div class="bar-main" style="height:100px;"></div>
+                  <div class="bar-sub" style="height:35px;"></div>
+                </div>
+                <div class="bar-label">[공연 이름]</div>
+              </div>
+              <div class="bar-group">
+                <div class="bars">
+                  <div class="bar-main" style="height:70px;"></div>
+                  <div class="bar-sub" style="height:20px;"></div>
+                </div>
+                <div class="bar-label">[공연 이름]</div>
+              </div>
+              <div class="bar-group">
+                <div class="bars">
+                  <div class="bar-main" style="height:130px;"></div>
+                  <div class="bar-sub" style="height:50px;"></div>
+                </div>
+                <div class="bar-label">[공연 이름]</div>
+              </div>
+              <div class="bar-group">
+                <div class="bars">
+                  <div class="bar-main" style="height:90px;"></div>
+                  <div class="bar-sub" style="height:30px;"></div>
+                </div>
+                <div class="bar-label">[공연 이름]</div>
+              </div>
+            </div>
+
+            <!-- 심플한 라인 (SVG) -->
+            <div class="chart-line">
+              <svg viewBox="0 0 100 40" preserveAspectRatio="none">
+                <polyline
+                  fill="none"
+                  stroke="#6a35ff"
+                  stroke-width="1.2"
+                  points="0,30 14,18 28,22 42,16 56,20 70,24 84,14 100,20" />
+              </svg>
+            </div>
+
+            <!-- 범례 -->
+            <div class="chart-legend">
+              <div class="legend-item">
+                <span class="legend-color" style="background:#c389ff;"></span>
+                <span>AI 자막 송출(분)</span>
+              </div>
+              <div class="legend-item">
+                <span class="legend-color" style="background:#f0c3ff;"></span>
+                <span>자막 연결 사용(회)</span>
+              </div>
+              <div class="legend-item">
+                <span class="legend-color" style="background:#6a35ff;"></span>
+                <span>AI 자막 송출(라인)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+<script src="./app.js" defer></script>
+</body>
+</html>
